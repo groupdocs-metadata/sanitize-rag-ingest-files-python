@@ -7,9 +7,9 @@
 
 ## Overview
 
-`sanitize-rag-ingest-files-python` is a runnable Python demo that inspects inbound file metadata, strips it with `sanitize()`, and re-opens the cleaned copy before the bytes reach a vector store or LLM. It uses GroupDocs.Metadata for Python via .NET 26.9.0 across DOCX, PDF, and JPEG inputs. The sample targets engineers wiring a privacy gate into RAG ingest or agent toolchains.
+`sanitize-rag-ingest-files-python` is a runnable Python demo that inspects inbound file metadata, strips it with `sanitize()`, and re-opens the cleaned copy before the bytes reach a vector store or LLM. It uses GroupDocs.Metadata for Python via .NET 26.9.0 across DOCX, PDF, and JPEG inputs. The sample targets engineers wiring a privacy gate into RAG ingest, MCP agent toolchains, or both.
 
-I put this together after watching an ingest job embed Author, EXIF GPS, and XMP creator fields that never belonged in the retrieval index.
+I put this together after watching an ingest job embed Author, EXIF GPS, and XMP creator fields that never belonged in the retrieval index. The same cleanup job shows up when an MCP agent is about to share or index a file: call a metadata strip tool first, then continue.
 
 ## Technology Stack
 
@@ -35,10 +35,11 @@ GroupDocs.Metadata addresses the ingest leak through one `Metadata` object per f
 - Mixed formats: the same three methods run on DOCX, PDF, and JPEG.
 - Post-clean proof: re-open with `find_properties()` and count what remains.
 - Pip installable: `groupdocs-metadata-net` 26.9.0 on Python 3.13.
+- MCP-ready: the same sanitize/remove flow is exposed to AI agents via [GroupDocs.Metadata.Mcp](https://github.com/groupdocs-metadata/GroupDocs.Metadata.Mcp) (read, write, and remove metadata tools).
 
 ## When should I use this demo?
 
-Use this demo when files enter a RAG, LLM, or agent pipeline and must not carry Author, GPS, or XMP identity into the index. Prefer `sanitize_file_for_rag_ingest` as the final export step, always after `inspect_inbound_file_metadata` and before `verify_metadata_cleared`. Saving a cleaned file requires a license; evaluation mode can block `save()`.
+Use this demo when files enter a RAG, LLM, or MCP agent pipeline and must not carry Author, GPS, or XMP identity into the index. Prefer `sanitize_file_for_rag_ingest` as the final export step, always after `inspect_inbound_file_metadata` and before `verify_metadata_cleared`. For interactive agent sessions (Claude, Cursor, Copilot), pair this SDK sample with the GroupDocs.Metadata MCP server so the agent can strip metadata as a tool call. Saving a cleaned file requires a license; evaluation mode can block `save()`.
 
 ## Prerequisites
 
@@ -124,7 +125,7 @@ The demo prints a before-count per file, the number of properties removed by `sa
 
 ## Keywords
 
-sanitize metadata RAG, strip EXIF before LLM, GroupDocs.Metadata Python, clean document metadata, RAG ingest sanitize, remove XMP authors, metadata removal API, PDF DOCX JPEG sanitize
+sanitize metadata RAG, strip EXIF before LLM, GroupDocs.Metadata Python, clean document metadata, RAG ingest sanitize, remove XMP authors, metadata removal API, PDF DOCX JPEG sanitize, GroupDocs.Metadata MCP, MCP metadata strip
 
 ## Related Resources
 
@@ -132,5 +133,6 @@ sanitize metadata RAG, strip EXIF before LLM, GroupDocs.Metadata Python, clean d
 - [Clean documents before they hit your vector store (blog)](https://blog.groupdocs.com/metadata/sanitize-files-for-rag-ingest-python/)
 - [Clean metadata with sanitize() - GroupDocs.Metadata for Python](https://docs.groupdocs.com/metadata/python-net/clean-metadata/)
 - [Agents and LLM integration - GroupDocs.Metadata for Python](https://docs.groupdocs.com/metadata/python-net/agents-and-llm-integration/)
+- [GroupDocs.Metadata MCP server](https://github.com/groupdocs-metadata/GroupDocs.Metadata.Mcp) - AI-callable read / write / remove metadata tools
 - [GroupDocs.Metadata for Python via .NET examples](https://github.com/groupdocs-metadata/GroupDocs.Metadata-for-Python-via-.NET)
 - [GroupDocs.Metadata forum](https://forum.groupdocs.com/c/metadata/)
