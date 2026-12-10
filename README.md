@@ -7,14 +7,14 @@
 
 ## Overview
 
-`sanitize-rag-ingest-files-python` is a runnable Python demo that inspects inbound file metadata, strips it with `sanitize()`, and re-opens the cleaned copy before the bytes reach a vector store or LLM. It uses GroupDocs.Metadata for Python via .NET 26.9.0 across DOCX, PDF, and JPEG inputs. The sample targets engineers wiring a privacy gate into RAG ingest, MCP agent toolchains, or both.
+`sanitize-rag-ingest-files-python` is a runnable Python demo that inspects inbound file metadata, strips it with `sanitize()`, and re-opens the cleaned copy before the bytes reach a vector store or LLM. It uses GroupDocs.Metadata for Python via .NET 26.12.0 across DOCX, PDF, and JPEG inputs. The sample targets engineers wiring a privacy gate into RAG ingest, MCP agent toolchains, or both.
 
 I put this together after watching an ingest job embed Author, EXIF GPS, and XMP creator fields that never belonged in the retrieval index. The same cleanup job shows up when an MCP agent is about to share or index a file: call a metadata strip tool first, then continue.
 
 ## Technology Stack
 
 - Platform: Python 3.13 (via .NET runtime bridge)
-- Product: GroupDocs.Metadata for Python via .NET 26.9.0
+- Product: GroupDocs.Metadata for Python via .NET 26.12.0
 - Language: Python
 - Package: `groupdocs-metadata-net`
 
@@ -34,7 +34,7 @@ GroupDocs.Metadata addresses the ingest leak through one `Metadata` object per f
 - Full wipe: `sanitize()` clears recognized packages (authors, comments, EXIF, XMP, and similar).
 - Mixed formats: the same three methods run on DOCX, PDF, and JPEG.
 - Post-clean proof: re-open with `find_properties()` and count what remains.
-- Pip installable: `groupdocs-metadata-net` 26.9.0 on Python 3.13.
+- Pip installable: `groupdocs-metadata-net` 26.12.0 on Python 3.13.
 - MCP-ready: the same sanitize/remove flow is exposed to AI agents via [GroupDocs.Metadata.Mcp](https://github.com/groupdocs-metadata/GroupDocs.Metadata.Mcp) (read, write, and remove metadata tools).
 
 ## When should I use this demo?
@@ -46,7 +46,7 @@ Use this demo when files enter a RAG, LLM, or MCP agent pipeline and must not ca
 Before running these examples, ensure you have:
 
 - Runtime - Python 3.13 (`py -3.13`)
-- Package - `groupdocs-metadata-net>=26.9.0` from `requirements.txt`
+- Package - `groupdocs-metadata-net>=26.12.0` from `requirements.txt`
 - License (optional for full Save) - set `REPLACE_WITH_YOUR_LICENSE_PATH` in the demo to your `.lic` file
 - Sample inputs - `documents/incoming.docx`, `incoming.pdf`, `incoming.jpg`
 
